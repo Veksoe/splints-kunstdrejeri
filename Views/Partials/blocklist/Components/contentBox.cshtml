@@ -14,11 +14,7 @@
     }
 
     <h3 class="text-xl mb-2">@content.Heading</h3>
-
-    @if(!string.IsNullOrWhiteSpace(content.Body))
-    {
-        <p class="mb-4">@content.Body</p>
-    }
+    <div class="mb-4">@content.Body</div>
 
     @if(content.Button != null && content.Button.Url != null)
     {

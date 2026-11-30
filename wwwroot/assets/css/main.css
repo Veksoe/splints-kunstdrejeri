@@ -24,7 +24,6 @@ p {
     margin-bottom: 8px;
 }
 
-
 .backgroundColor {
     background-color: var(--background-color, #FFFFFF);
 }

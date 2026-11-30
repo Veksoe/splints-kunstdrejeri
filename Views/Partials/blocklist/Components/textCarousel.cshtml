@@ -1,0 +1,54 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem<TextCarousel>>
+@using Umbraco.Cms.Core.Models
+@using Umbraco.Cms.Web.Common.PublishedModels;
+@{
+    TextCarousel content = Model.Content;
+    var textContent = content.TextContent;
+    var settings = Model.Settings;
+}
+
+@if(textContent != null && textContent.Any())
+{
+<h2 class="text-2xl text-center mb-2">@content.Heading</h2>
+<div class="lg:hidden">
+    <swiper-container loop="true"
+                      navigation="true"
+                      pagination="true"
+                      pagination-clickable="true"
+                      space-between="10"
+                      centered-slides="true"
+                      slides-per-view="auto"
+                      coverflow-effect-rotate="40"
+                      coverflow-effect-stretch="0"
+                      coverflow-effect-depth="100"
+                      coverflow-effect-modifier="1"
+                      coverflow-effect-slide-shadows="true"
+                      class="w-full h-[480px] md:h-[380px]  lg:h-[480px]">
+        @foreach(var textContentItem in textContent)
+        {
+            @await Html.PartialAsync("blocklist/Components/TextCarouselContent", textContentItem)
+        }
+    </swiper-container>
+    </div>
+     <div class="hidden lg:block">
+        <swiper-container loop="true"
+                          navigation="true"
+                          pagination="true"
+                          pagination-clickable="true"
+                          space-between="50"
+                          centered-slides="true"
+                          slides-per-view="auto"
+                          coverflow-effect-rotate="40"
+                          coverflow-effect-stretch="0"
+                          coverflow-effect-depth="100"
+                          coverflow-effect-modifier="1"
+                          coverflow-effect-slide-shadows="true"
+                          class="w-full h-[480px] md:h-[280px] lg:h-[480px]">
+            @foreach(var textContentItem in textContent)
+            {
+                @await Html.PartialAsync("blocklist/Components/TextCarouselContent", textContentItem)
+            }
+        </swiper-container>
+    </div> 
+
+} 

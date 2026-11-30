@@ -1,5 +1,4 @@
-@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<
-Umbraco.Cms.Core.Models.Blocks.BlockListItem < Banner >>
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem<Banner>>
 @using Umbraco.Cms.Web.Common.PublishedModels;
 
 @{
@@ -7,7 +6,7 @@ Umbraco.Cms.Core.Models.Blocks.BlockListItem < Banner >>
     var media = content.BackgroundMedia;
 }
 
-<div class="relative px-4 py-16 lg:py-32 primaryBgColor overflow-hidden">
+<div class="relative px-4 py-16 lg:py-32 primaryBgColor overflow-hidden min-h-[40vh] flex flex-col justify-center">
 
     @if(media != null)
     {

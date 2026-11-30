@@ -1,0 +1,22 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem<TextCarouselContent>>
+@using Umbraco.Cms.Web.Common.PublishedModels;
+@{
+    TextCarouselContent content = Model.Content;
+
+}
+<swiper-slide class="rounded-xl w-[70vw] h-[450px]  relative md:h-[350px] lg:h-[450px] lg:w-[40%] scroll-smooth overflow-auto ">
+    <div class="p-6 md:p-12 overflow-auto h-full">
+        <h3 class="text-xl mb-2 text-center">@content.Heading</h3>
+        @content.Body
+
+        @if(content.Button != null && !string.IsNullOrEmpty(content.Button.Url))
+        {
+            <a href="@content.Button.Url"
+               class="btn min-w-fit!">
+                @content.Button.Name
+            </a>
+        }
+    </div>
+
+    <div class="accentBgColor opacity-50 absolute w-full h-full top-0 -z-10"></div> 
+</swiper-slide>

@@ -23,10 +23,10 @@
                       coverflow-effect-depth="100"
                       coverflow-effect-modifier="1"
                       coverflow-effect-slide-shadows="true"
-                      class="w-full h-[480px] lg:h-[600px]">
+                      class="w-full h-[380px] lg:h-[600px]">
         @foreach(var img in images)
         {
-            <swiper-slide class="rounded-xl w-[70vw] h-[450px] overflow-hidden relative lg:w-[70%] lg:h-[570px] ">
+            <swiper-slide class="rounded-xl w-[70vw] h-[350px] overflow-hidden relative lg:w-[70%] lg:h-[570px] ">
                 <img src="@img.GetCropUrl()"
                      alt="@img.Name"
                      class="w-full h-full object-cover" />

@@ -1,0 +1,8 @@
+@inherits Umbraco.Cms.Web.Common.Views.UmbracoViewPage<Umbraco.Cms.Core.Models.Blocks.BlockListItem<Text>>
+@using Umbraco.Cms.Web.Common.PublishedModels;
+@{
+    Text content = Model.Content;
+}
+<div class="columns-1 gap-6 md:columns-2">
+    @content.Body
+</div>
